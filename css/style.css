@@ -1,0 +1,252 @@
+.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+/* =================================
+   Navigation and Smooth Scrolling
+   ================================= */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =================================
+   Project Details Overlay Scrollbar
+   ================================= */
+
+.overlay-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.overlay-scroll::-webkit-scrollbar-track {
+    background: #131315;
+}
+
+.overlay-scroll::-webkit-scrollbar-thumb {
+    background: #34343A;
+    border-radius: 9999px;
+}
+
+/* Step 20.4.2: Tablet layout, based on Stitch Tablet Final UI. */
+@media (min-width: 768px) and (max-width: 1023px) {
+    html { scroll-padding-top: 80px; }
+    body > div > header > div:first-child { height: 64px; padding-inline: 24px; gap: 16px; }
+    body > div > header > div:first-child > nav,
+    body > div > header > div:first-child > a[download] { display: none; }
+    body > div > header .tablet-controls { display: flex !important; align-items: center; gap: 12px; }
+    main > section { padding-block: 48px; }
+    main > section > div:first-child { padding-inline: 24px; }
+    main > section > div > div > h2, #projects > div > div > div > h2 { font-size: 24px; line-height: 32px; }
+    #home > div { gap: 24px; }
+    #home .col-span-7 { gap: 16px; min-width: 0; }
+    #home h1 { font-size: 38px; line-height: 46px; letter-spacing: normal; }
+    #home .col-span-7 > div:nth-child(2) { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; }
+    #home .col-span-7 > div:nth-child(2) > span { font-size: 12px; line-height: 16px; padding: 4px 12px; }
+    #home .col-span-7 > div:nth-child(2) > span:first-child { background: #252527; color: #F1F1F1; }
+    #home .col-span-7 > div:nth-child(4) { gap: 12px; }
+    #home .col-span-7 > div:nth-child(4) > a { padding: 10px 20px; }
+    #home .col-span-7 > div:last-child { padding-top: 12px; flex-wrap: wrap; }
+    #home .col-span-5 > div { padding-right: 12px; padding-bottom: 12px; }
+    #home .col-span-5 > div > div:first-child { top: 12px; left: 12px; }
+    #about > div > div.grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+    #about .col-span-7, #about .col-span-7 > div.grid { display: contents; }
+    #about .col-span-7 > article, #about .col-span-5 { grid-column: 1 / -1; }
+    #about .col-span-7 > div.grid > article { padding: 20px; }
+    #about .col-span-5 { padding: 20px; }
+    #about .col-span-5 > div:first-child { display: none; }
+    #about .col-span-5 > div:last-child { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; border: 0; padding: 0; }
+    #about .col-span-5 > div:last-child > div { flex-direction: column; align-items: flex-start; gap: 2px; }
+    #skills > div > div.grid, #projects > div > div.grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+    #skills article, #projects article:not(:first-child) { padding: 20px; }
+    #skills article:last-child, #projects article:first-child { grid-column: 1 / -1; }
+    #projects article:first-child { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; }
+    #projects article:first-child > div:first-child { display: contents; }
+    #projects article:first-child > div:first-child > :not(:last-child) { grid-column: 1 / -1; }
+    #projects article:first-child > div:first-child > div:first-child { height: 256px; }
+    #projects article:first-child > div:first-child > div:last-child { align-self: center; border-top: 1px solid #34343A; padding-top: 12px; }
+    #projects article:first-child > div:last-child { padding-top: 12px; }
+    #achievements article { padding: 20px; gap: 16px; }
+    #achievements article > div:first-child { grid-column: span 5 / span 5; height: 192px; }
+    #achievements article > div:last-child { grid-column: span 7 / span 7; }
+    #education article { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 16px; padding: 20px; }
+    #education article > div:first-child { grid-column: span 7 / span 7; }
+    #education article > div:last-child { grid-column: span 5 / span 5; min-width: 0; padding: 16px; }
+    #interests > div > div.grid { grid-template-columns: repeat(6,minmax(0,1fr)); gap: 16px; }
+    #interests article { grid-column: span 2 / span 2; }
+    #interests article:nth-child(n+4) { grid-column: span 3 / span 3; }
+    #languages > div > div.grid, #contact > div > div.grid { gap: 16px; }
+    #contact .col-span-5 { gap: 12px; min-width: 0; }
+    #contact .col-span-5 > a { padding: 16px; overflow-wrap: anywhere; }
+    #contact .col-span-5 > a * { min-width: 0; overflow-wrap: anywhere; }
+    #contact form { padding: 20px; min-width: 0; }
+    #contact form > div.grid { grid-template-columns: minmax(0,1fr); }
+    body > div > footer { padding-block: 24px; }
+    body > div > footer > div { padding-inline: 24px; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 16px; }
+    body > div > footer > div > div:first-child { display: contents; }
+    body > div > footer > div > div:first-child > div:first-child { grid-column: 1; grid-row: 1; }
+    body > div > footer > div > div:first-child > div:last-child { grid-column: 2; grid-row: 1; }
+    body > div > footer nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; gap: 20px; border-top: 1px solid #34343A; padding-top: 16px; }
+    body > div > footer > div > div:last-child { grid-column: 1 / -1; }
+}
+/* Never show the compact menu on desktop, even after a viewport resize. */
+
+
+/* Step 20.4.3 — Mobile Final UI, adapted from Stitch. */
+@media (max-width: 767px) {
+  html { scroll-padding-top: 80px; }
+  body > div > header > div:first-child { height: 64px; padding-inline: 16px; gap: 8px; }
+  body > div > header > div:first-child > nav,
+  body > div > header > div:first-child > a[download] { display: none; }
+  body > div > header > div:first-child > a:first-child { gap: 8px; min-height: 44px; }
+  body > div > header .tablet-controls { display: flex !important; align-items: center; gap: 8px; }
+  .tablet-controls > a { min-height: 44px; padding-inline: 12px; white-space: nowrap; }
+  .tablet-controls > button { width: 44px; height: 44px; flex-shrink: 0; }
+  main > section { padding-block: 48px; }
+  main > section > div:first-child { padding-inline: 16px; gap: 16px; }
+  main > section > div > div > h2, #projects h2 { font-size: 28px; line-height: 36px; font-weight: 600; }
+  main > section > div > div.grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  main article, main form { min-width: 0; }
+  #home > div { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
+  #home .col-span-5 { order: -1; }
+  #home .col-span-5 > div { padding-right: 10px; padding-bottom: 10px; }
+  #home .col-span-5 > div > div:first-child { top: 10px; left: 10px; }
+  #home .aspect-square { aspect-ratio: 4 / 3; }
+  #home .col-span-7 { gap: 16px; min-width: 0; }
+  #home h1 { font-size: 32px; line-height: 40px; letter-spacing: normal; }
+  #home h1 br { display: none; }
+  #home .col-span-7 > div:nth-child(2) { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; }
+  #home .col-span-7 > div:nth-child(2) > span { font-size: 12px; line-height: 16px; padding: 4px 10px; }
+  #home .col-span-7 > div:nth-child(4) { flex-direction: column; align-items: stretch; gap: 12px; }
+  #home .col-span-7 > div:nth-child(4) > a { width: 100%; min-height: 44px; }
+  #home .col-span-7 > div:last-child { flex-wrap: wrap; padding-top: 12px; }
+  #home .col-span-7 > div:last-child > a { min-height: 44px; }
+  #about .col-span-7, #about .col-span-5, #contact .col-span-5, #contact .col-span-7 { grid-column: 1 / -1; }
+  #about .col-span-7, #about .col-span-7 > div.grid { display: contents; }
+  #about article { padding: 20px; }
+  #about .col-span-5 > div:first-child { display: none; }
+  #about .col-span-5 > div:last-child { border: 0; padding: 0; gap: 10px; }
+  #about .col-span-5 > div:last-child > div { align-items: flex-start; padding-bottom: 8px; border-bottom: 1px solid #34343A; }
+  #about .col-span-5 > div:last-child > div:last-child { border: 0; padding: 0; }
+  #about .col-span-5 > div:last-child > div > span:last-child { text-align: right; overflow-wrap: anywhere; }
+  #skills article, #projects article, #achievements article, #education article { padding: 20px; }
+  #projects > div > div:first-child { flex-direction: column; align-items: flex-start; gap: 4px; }
+  #projects article { height: auto; gap: 16px; }
+  #projects article:not(:first-child) > div:first-child > div:first-child { height: 112px; }
+  #projects article:first-child button { width: 100%; min-height: 44px; justify-content: center; }
+  #achievements article { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+  #achievements article > div:first-child { height: 176px; width: 100%; }
+  #education article { flex-direction: column; align-items: stretch; gap: 16px; }
+  #education article > div:last-child { min-width: 0; padding: 16px; }
+  #interests > div > div.grid, #languages > div > div.grid { gap: 12px; }
+  #interests article { flex-direction: row; align-items: flex-start; gap: 12px; padding: 16px; height: auto; }
+  #languages article { padding: 16px; gap: 8px; }
+  #contact .col-span-5 { gap: 12px; }
+  #contact .col-span-5 > a { padding: 16px; min-height: 44px; overflow-wrap: anywhere; }
+  #contact form { padding: 20px; }
+  #contact form > div.grid { grid-template-columns: minmax(0,1fr); }
+  #contact form input, #contact form textarea { min-width: 0; min-height: 44px; }
+  #contact form > div:last-child { flex-direction: column; align-items: stretch; gap: 8px; }
+  #contact form button { width: 100%; min-height: 44px; }
+  body > div > footer { padding-block: 24px; }
+  body > div > footer > div { padding-inline: 16px; gap: 16px; }
+  body > div > footer > div > div:first-child { flex-direction: column; align-items: flex-start; gap: 16px; padding-bottom: 16px; }
+  body > div > footer nav { flex-wrap: wrap; gap: 8px 20px; }
+  body > div > footer > div > div:last-child { flex-direction: column; align-items: flex-start; gap: 12px; }
+
+}
+@media (max-width: 359px) {
+  body > div > header > div:first-child { padding-inline: 10px; }
+  body > div > header > div:first-child > a:first-child { gap: 4px; }
+  body > div > header > div:first-child > a:first-child > span:last-child { font-size: 14px; }
+  .tablet-controls > a { padding-inline: 8px; font-size: 12px; }
+}
+
+/* Step 20.4.4 — shared Stitch navigation drawer */
+#tablet-menu { position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0; width: min(320px, 100%); max-width: 100%; height: 100%; height: 100dvh; max-height: 100%; background: #1C1C1E; color: #F1F1F1; border: 0; overflow: hidden; }
+#tablet-menu:not([open]) { display: none; }
+#tablet-menu::backdrop { background: rgba(14,14,16,.72); }
+#tablet-menu .drawer-panel { width: 100%; height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+#tablet-menu a:focus-visible, #tablet-menu button:focus-visible { outline: 2px solid #B6C8E2; outline-offset: 2px; }
+@media (max-width: 767px) {
+ #tablet-menu [data-layer="Menu Header"], #tablet-menu nav, #tablet-menu [data-layer="Drawer Footer Actions"] { padding: 20px; }
+ #tablet-menu nav a { min-height: 48px; padding-block: 12px; }
+ #tablet-menu [data-layer="Brand Lockup"] { gap: 8px; }
+ #tablet-menu [data-layer="Brand Lockup"] > span:first-child { padding-inline: 8px; }
+ #tablet-menu [data-layer="Section Label"] { padding-bottom: 4px; }
+ #tablet-menu [data-layer="Drawer Footer Actions"] { gap: 14px; }
+}
+
+/* Responsive project case study */
+#project-modal .overlay-scroll { overscroll-behavior: contain; }
+@media(max-width:1023px){
+#project-modal > [role=dialog]{min-width:0;max-height:calc(100dvh - 48px)}
+#project-modal .overlay-scroll > *{flex-shrink:0;min-width:0}
+#project-modal .overlay-scroll{overflow-x:hidden;overflow-wrap:anywhere}
+#project-modal header > div{min-width:0}
+#project-modal .project-contribution{display:flex;flex-direction:column}
+}
+@media(min-width:768px) and (max-width:1023px){
+#project-modal > [role=dialog]{max-width:680px}
+#project-modal header{padding:24px;gap:16px}
+#project-modal .overlay-scroll{padding:24px;gap:24px}
+#project-modal .overlay-scroll > div:first-child{height:256px}
+#project-modal .overlay-scroll section.p-6,#project-modal .overlay-scroll article.p-6{padding:20px}
+#project-modal .project-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#project-modal .project-flow > span{display:none}
+#project-modal .project-flow > div{align-items:flex-start;text-align:left}
+#project-modal .project-flow > div:last-child{grid-column:span 2}
+#project-modal .project-recognition > div:first-child{height:176px}
+#project-modal footer{padding:16px 24px}
+}
+@media(max-width:767px){
+#project-modal{padding:16px}
+#project-modal > [role=dialog]{max-width:358px;height:760px;max-height:calc(100dvh - 32px)}
+#project-modal header,#project-modal footer,#project-modal .overlay-scroll{padding:16px}
+#project-modal header{gap:12px}
+#project-modal header h1{font-size:20px;line-height:28px}
+#project-modal header button{width:44px;height:44px}
+#project-modal .overlay-scroll{gap:16px}
+#project-modal .overlay-scroll > div:first-child{height:176px}
+#project-modal .overlay-scroll section.p-6,#project-modal .overlay-scroll article.p-6{padding:16px}
+#project-modal .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+#project-modal .grid > *{grid-column:1/-1;min-width:0}
+#project-modal .project-flow{flex-direction:column;align-items:stretch;gap:6px}
+#project-modal .project-flow > div{flex:none}
+#project-modal .project-flow > span{align-self:center;transform:rotate(90deg)}
+#project-modal .project-recognition > div:first-child{height:160px}
+#project-modal footer > span{display:none}
+#project-modal footer button{width:100%;min-height:44px}
+#project-modal .overlay-scroll section > div.justify-between:not(.project-flow){flex-wrap:wrap}
+}
+@media(max-width:767px) and (max-height:420px){
+#project-modal{padding:8px}
+#project-modal > [role=dialog]{max-height:calc(100dvh - 16px)}
+#project-modal header,#project-modal footer{padding:8px 12px}
+#project-modal header h1{font-size:16px;line-height:22px}
+}
+
+/* Contact form feedback states */
+#portfolio-contact-form .contact-field-error{color:#FCA5A5;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+#portfolio-contact-form [aria-invalid="true"]{border-color:#EF4444}
+#portfolio-contact-form [hidden]{display:none!important}
+#portfolio-contact-form .contact-status{font-size:12px;line-height:1.5;overflow-wrap:anywhere;min-width:0}
+#portfolio-contact-form .contact-status:not(:empty){padding:12px;border:1px solid #34343A;border-radius:8px;flex:1 1 180px}
+#portfolio-contact-form .contact-status[data-state="success"]{background:#14251C;color:#86EFAC;border-color:#286442}
+#portfolio-contact-form .contact-status[data-state="error"]{background:#291919;color:#FCA5A5;border-color:#7F3434}
+#portfolio-contact-form .contact-status[data-state="loading"]{background:#2B3A4D;color:#D1E4FF}
+#portfolio-contact-form button[type="submit"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-shrink:0;min-height:44px;max-width:100%}
+#portfolio-contact-form button[type="submit"]:disabled{background:#2B3A4D;color:#B6C8E2;cursor:wait}
+#portfolio-contact-form .contact-spinner{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:contact-spin .8s linear infinite;flex:none}
+@keyframes contact-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#portfolio-contact-form .contact-spinner{animation:none}}
+#portfolio-contact-form > div:last-child{flex-wrap:wrap}
+@media(max-width:767px){#portfolio-contact-form .contact-status:not(:empty){flex-basis:100%}}
+
+/* Contact privacy notice */
+.contact-privacy { font-size: 12px; line-height: 1.6; color: #A1A1AA; overflow-wrap: anywhere; }
+.contact-privacy a { color: #B6C8E2; text-decoration: underline; }
